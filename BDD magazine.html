@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEE ME – Awareness Magazine</title>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,300&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --pastel-pink: #fce4ec;
+            --pastel-lavender: #e1bee7;
+            --pastel-beige: #fff8e1;
+            --soft-white: #ffffff;
+            --text-dark: #4a4a4a;
+            --text-light: #757575;
+            --accent-gold: #d4af37;
+            --font-heading: 'Merriweather', serif;
+            --font-body: 'Montserrat', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--pastel-beige);
+            color: var(--text-dark);
+            font-family: var(--font-body);
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        /* --- LAYOUT CONTAINER --- */
+        .magazine-container {
+            max-width: 900px;
+            margin: 40px auto;
+            background-color: var(--soft-white);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* --- HEADER SECTION --- */
+        header {
+            background-color: var(--pastel-pink);
+            padding: 60px 40px;
+            text-align: center;
+            border-bottom: 4px solid var(--pastel-lavender);
+        }
+
+        h1 {
+            font-family: var(--font-heading);
+            font-size: 3.5rem;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #fff;
+            font-weight: 300;
+            margin-bottom: 30px;
+        }
+
+        .intro-text {
+            max-width: 700px;
+            margin: 0 auto;
+            color: #fff;
+            font-size: 1.1rem;
+            font-style: italic;
+        }
+
+        /* --- TEAM SECTION --- */
+        .team-section {
+            background-color: var(--pastel-lavender);
+            padding: 40px;
+            text-align: center;
+        }
+
+        .team-title {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            color: #fff;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .team-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .team-member {
+            background: rgba(255,255,255,0.9);
+            padding: 15px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            color: var(--text-dark);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+        }
+
+        .team-member:hover {
+            transform: translateY(-3px);
+        }
+
+        .role {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 400;
+            color: var(--text-light);
+            margin-top: 4px;
+        }
+
+        .instagram-link {
+            display: inline-block;
+            margin-top: 25px;
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            border: 2px solid #fff;
+            padding: 8px 20px;
+            border-radius: 20px;
+            transition: all 0.3s;
+        }
+
+        .instagram-link:hover {
+            background: #fff;
+            color: var(--pastel-lavender);
+        }
+
+        /* --- CONTENT SECTIONS --- */
+        .content-wrapper {
+            padding: 50px 60px;
+        }
+
+        article {
+            margin-bottom: 60px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 40px;
+        }
+
+        article:last-child {
+            border-bottom: none;
+        }
+
+        h2 {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            position: relative;
+            padding-left: 15px;
+        }
+
+        h2::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 5px;
+            height: 80%;
+            width: 5px;
+            background-color: var(--pastel-lavender);
+        }
+
+        p {
+            margin-bottom: 20px;
+            color: var(--text-light);
+        }
+
+        /* --- SPECIAL STYLES --- */
+        .drop-cap::first-letter {
+            font-family: var(--font-heading);
+            font-size: 3.5rem;
+            float: left;
+            line-height: 0.8;
+            padding-right: 10px;
+            color: var(--pastel-lavender);
+        }
+
+        .quote-box {
+            background-color: var(--pastel-pink);
+            padding: 30px;
+            border-left: 5px solid var(--pastel-lavender);
+            margin: 30px 0;
+            font-style: italic;
+            font-family: var(--font-heading);
+            color: #555;
+            font-size: 1.2rem;
+        }
+
+        .highlight-box {
+            background-color: var(--pastel-beige);
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .list-style {
+            list-style-type: none;
+        }
+
+        .list-style li {
+            margin-bottom: 10px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .list-style li::before {
+            content: '✦';
+            color: var(--pastel-lavender);
+            position: absolute;
+            left: 0;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--text-dark);
+            color: #fff;
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .footer-quote {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+
+        .footer-sub {
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        /* --- MOBILE RESPONSIVENESS --- */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            .content-wrapper { padding: 30px 20px; }
+            h2 { font-size: 1.6rem; }
+            .team-grid { flex-direction: column; align-items: center; }
+            .team-member { width: 100%; max-width: 300px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="magazine-container">
+        
+        <!-- HEADER -->
+        <header>
+            <h1>SEE ME</h1>
+            <div class="subtitle">Awareness Magazine</div>
+            <p class="intro-text">
+                "See Me" is a student-led awareness team dedicated to educating our community about body image struggles among teenage girls. We aim to spread awareness about Body Dysmorphic Disorder (BDD) while encouraging self-acceptance, mental wellbeing, and the courage to be seen for who we truly are.
+            </p>
+        </header>
+
+        <!-- TEAM SECTION -->
+        <section class="team-section">
+            <h3 class="team-title">Meet Our Team</h3>
+            <div class="team-grid">
+                <div class="team-member">
+                    Farwa Faran
+                    <span class="role">Team Leader</span>
+                </div>
+                <div class="team-member">
+                    Farha Faran
+                    <span class="role">Member</span>
+                </div>
+                <div class="team-member">
+                    Aaima Saif
+                    <span class="role">Co-Leader</span>
+                </div>
+                <div class="team-member">
+                    Daniya Omer Dar
+                    <span class="role">Member</span>
+                </div>
+                <div class="team-member">
+                    Khadija Nawaz
+                    <span class="role">Member</span>
+                </div>
+            </div>
+            <a href="https://instagram.com/see.mee.global" target="_blank" class="instagram-link">Follow us on Instagram: @see.mee.global</a>
+        </section>
+
+        <!-- MAIN CONTENT -->
+        <div class="content-wrapper">
+
+            <!-- Article 1 -->
+            <article>
+                <h2>1. Understanding Body Dysmorphic Disorder</h2>
+                <p class="drop-cap">Body Dysmorphic Disorder (BDD) is a mental health condition where a person spends a lot of time worrying about flaws in their appearance. These flaws are often unnoticeable to others, but to the person with BDD, they can feel overwhelming and distressing.</p>
+                <p>It's not just about wanting to look "perfect." It's an obsessive focus that can take over your day, affecting your schoolwork, your relationships, and your happiness. It is a real condition that deserves understanding and support.</p>
+            </article>
+
+            <!-- Article 2 -->
+            <article>
+                <h2>2. Why Teenage Girls Are Often Affected</h2>
+                <p>Adolescence is a time of massive change, both physically and emotionally. For teenage girls, this period is often compounded by intense societal pressure. We are constantly bombarded with messages telling us what we "should" look like.</p>
+                <div class="highlight-box">
+                    <strong>The Comparison Trap:</strong> When you compare your "behind-the-scenes" (your real life, flaws and all) to everyone else's "highlight reel" (their best photos), it is easy to feel like you aren't enough.
+                </div>
+            </article>
+
+            <!-- Article 3 -->
+            <article>
+                <h2>3. Signs and Symptoms</h2>
+                <p>Recognizing the signs is the first step toward healing. BDD often looks different for everyone, but common signs include:</p>
+                <ul class="list-style">
+                    <li>Checking your appearance in mirrors or reflective surfaces repeatedly.</li>
+                    <li>Comparing your looks to others constantly.</li>
+                    <li>Seeking reassurance from friends or family about your appearance.</li>
+                    <li>Avoiding social situations or mirrors because you feel self-conscious.</li>
+                    <li>Spending hours on grooming or trying to "fix" a perceived flaw.</li>
+                </ul>
+            </article>
+
+            <!-- Article 4 -->
+            <article>
+                <h2>4. Expert Perspectives</h2>
+                <div class="quote-box">
+                    "BDD is not vanity. It is a disorder of perception. The brain is filtering out the positive and magnifying the negative. Treatment helps retrain the brain to see reality rather than distortion."
+                </div>
+                <p>Psychologists emphasize that BDD is treatable. Cognitive Behavioral Therapy (CBT) is often the gold standard, helping individuals challenge the negative thoughts that fuel their anxiety.</p>
+            </article>
+
+            <!-- Article 5 -->
+            <article>
+                <h2>5. Personal Testimonies</h2>
+                <p>Real stories from real girls who have walked this path.</p>
+                <div class="quote-box">
+                    "I used to wear makeup just to go to the bathroom. I thought everyone was looking at my nose. It took me years to realize that people were too busy worrying about their own lives to notice my flaws."
+                </div>
+                <p><em>— Sarah, 16</em></p>
+                <div class="quote-box">
+                    "I stopped looking in the mirror for a month. It was scary at first, but then I started seeing myself through my friends' eyes. They saw a kind, funny, smart girl—not a 'flawed' one."
+                </div>
+                <p><em>— Maya, 17</em></p>
+            </article>
+
+            <!-- Article 6 -->
+            <article>
+                <h2>6. Social Media and Beauty Pressure</h2>
+                <p>Filters and editing apps have created a new standard of beauty that is physically impossible to achieve. When you see a photo of a friend with "perfect" skin or a "perfect" jawline, remember: that is likely a digital creation.</p>
+                <p>Curating your feed is a powerful tool. If an account makes you feel bad about yourself, unfollow it. Follow accounts that promote body neutrality, diverse body types, and mental health awareness.</p>
+            </article>
+
+            <!-- Article 7 -->
+            <article>
+                <h2>7. Supporting Someone Who Is Struggling</h2>
+                <p>If you think a friend is struggling with body image, your support can be life-changing.</p>
+                <ul class="list-style">
+                    <li><strong>Don't validate the flaw:</strong> Avoid saying "No, your nose isn't that big." Instead, say "I don't see that at all, and I love you."</li>
+                    <li><strong>Compliment non-appearance traits:</strong> Praise their humor, their kindness, their creativity, or their intelligence.</li>
+                    <li><strong>Listen without judgment:</strong> Sometimes they just need to vent without being "fixed."</li>
+                </ul>
+            </article>
+
+            <!-- Article 8 -->
+            <article>
+                <h2>8. Finding Help</h2>
+                <p>You do not have to face this alone. If these feelings are affecting your daily life, it is important to reach out.</p>
+                <p>Start by talking to a trusted adult—a parent, a teacher, or a school counselor. They can help you find professional support. Therapists and counselors are trained to help you navigate these feelings and build a healthier relationship with your body.</p>
+            </article>
+
+            <!-- Article 9 -->
+            <article>
+                <h2>9. Positive Self-Image</h2>
+                <p>Building self-acceptance is a journey, not a destination. It is about shifting your focus from how you look to what your body <em>does</em>.</p>
+                <p>Your body allows you to hug your friends, to run, to create art, to learn, and to laugh. It is the vessel that carries you through life. Try to appreciate your body for its strength and resilience, rather than just its aesthetics.</p>
+            </article>
+
+        </div>
+
+        <!-- FOOTER -->
+        <footer>
+            <div class="footer-quote">"You are more than your reflection."</div>
+            <p class="footer-sub">Created by the SEE ME Awareness Team</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>
